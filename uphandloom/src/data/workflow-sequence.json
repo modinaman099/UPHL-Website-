@@ -1,0 +1,78 @@
+{
+  "temporary": true,
+  "frameCount": 289,
+  "basePath": "/workflow",
+  "widths": [
+    1600,
+    800
+  ],
+  "pad": 4,
+  "ext": "webp",
+  "aspect": 1.7777777777777777,
+  "stages": [
+    {
+      "start": 0,
+      "rest": 16
+    },
+    {
+      "start": 18,
+      "rest": 34
+    },
+    {
+      "start": 36,
+      "rest": 52
+    },
+    {
+      "start": 54,
+      "rest": 70
+    },
+    {
+      "start": 72,
+      "rest": 88
+    },
+    {
+      "start": 90,
+      "rest": 106
+    },
+    {
+      "start": 108,
+      "rest": 124
+    },
+    {
+      "start": 126,
+      "rest": 142
+    },
+    {
+      "start": 144,
+      "rest": 160
+    },
+    {
+      "start": 162,
+      "rest": 178
+    },
+    {
+      "start": 180,
+      "rest": 196
+    },
+    {
+      "start": 198,
+      "rest": 214
+    },
+    {
+      "start": 216,
+      "rest": 232
+    },
+    {
+      "start": 234,
+      "rest": 250
+    },
+    {
+      "start": 252,
+      "rest": 268
+    },
+    {
+      "start": 270,
+      "rest": 286
+    }
+  ]
+}

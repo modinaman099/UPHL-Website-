@@ -1,0 +1,3 @@
+import { proofPoints } from "@/data/company";
+
+export default function Proof() { return <section id="approach" className="proof-section"><div className="proof-heading"><div><h2>Designed intelligently.<br /><em>Delivered rigorously.</em></h2></div><p>Good execution shows in the details, and it is documented at every stage. Our approach brings project coordination, repeatable inspections and defined handover support into one delivery system.</p></div><div className="proof-grid">{proofPoints.map((point) => <article key={point.kicker}><h3>{point.title}</h3>{point.sub && <h4 className="proof-sub">{point.sub}</h4>}<p>{point.text}</p></article>)}</div></section>; }

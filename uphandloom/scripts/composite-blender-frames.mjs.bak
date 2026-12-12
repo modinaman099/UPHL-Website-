@@ -1,0 +1,31 @@
+// Composites the transparent PNGs from blender-floating-previs.py over the page colour
+// (#e7e1d8), softening the ground shadow and dissolving it before the image borders
+// (same look as the previs compositor), then writes the 1440 + 720 webp sequence.
+//
+// Usage: node scripts/composite-blender-frames.mjs <rawDir> <outDir> [from] [to] [bgHex]
+import fs from "node:fs";
+import path from "node:path";
+import sharp from "sharp";
+
+const [rawDir, outDir, from = 0, to = 1e9, bgHex = "#e7e1d8"] = process.argv.slice(2);
+const sm = (v) => { const t = Math.max(0, Math.min(1, v)); return t * t * (3 - 2 * t); };
+for (const w of [1440, 720]) fs.mkdirSync(path.join(outDir, String(w)), { recursive: true });
+
+const frames = fs.readdirSync(rawDir).filter((f) => f.endsWith(".png")).sort()
+  .filter((f) => { const n = Number(f.slice(6, 10)) - 1; return n >= Number(from) && n <= Number(to); });
+for (const f of frames) {
+  const { data, info } = await sharp(path.join(rawDir, f)).raw().toBuffer({ resolveWithObject: true });
+  const { width: W, height: H } = info;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = (y * W + x) * 4, a = data[i + 3];
+    if (a > 0 && a < 250) { // ground shadow (the model itself is opaque)
+      const fade = Math.min(sm((x / W) / 0.12), sm(((W - x) / W) / 0.12), sm(((H - y) / H) / 0.14));
+      data[i + 3] = Math.round(a * 0.5 * fade);
+    }
+  }
+  const flat = await sharp(data, { raw: info }).flatten({ background: bgHex }).png().toBuffer();
+  const name = f.replace(".png", ".webp");
+  for (const w of [1440, 720])
+    await sharp(flat).resize(w).webp({ quality: 95 }).toFile(path.join(outDir, String(w), name));
+}
+console.log(`composited ${frames.length} frames`);
